@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SciNum Insight</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1a1a2e, #0f172a);
+    color: white;
+}
+
+.container {
+    width: 380px;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,255,200,0.15);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #00ffd5;
+}
+
+.desc {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #00ffd5;
+    box-shadow: 0 0 10px rgba(0,255,213,0.5);
+}
+
+button {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #00ffd5, #00aaff);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0,255,213,0.6);
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: 0.3s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.valid {
+    color: #00ffcc;
+}
+
+.invalid {
+    color: #ff6b6b;
+}
+
+.history {
+    margin-top: 15px;
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 12px;
+    text-align: left;
+    color: #bbb;
+}
+
+.history div {
+    padding: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>SciNum Insight</h1>
+    <div class="desc">Validasi cepat notasi ilmiah</div>
+
+    <div class="input-group">
+        <input type="text" id="inputNumber" placeholder="Contoh: 1e10">
+        <button onclick="check()">Cek</button>
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <div id="history" class="history"></div>
+</div>
+
+<script>
+const regex = /^[+-]?(\d+\.?\d*|\.\d+)[eE][+-]?\d+$/;
+
+function check() {
+    const input = document.getElementById("inputNumber").value.trim();
+    const result = document.getElementById("result");
+    const historyDiv = document.getElementById("history");
+
+    if (input === "") return;
+
+    let output = "";
+
+    if (regex.test(input)) {
+        output = "✔ Scientific Number";
+        result.className = "result valid show";
+    } else {
+        output = "✖ Bukan Scientific";
+        result.className = "result invalid show";
+    }
+
+    result.innerHTML = output;
+
+    const item = document.createElement("div");
+    item.textContent = input + " → " + output;
+    historyDiv.prepend(item);
+}
+</script>
+
+</body>
+</html>
